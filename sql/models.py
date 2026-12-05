@@ -5,7 +5,7 @@ from sqlalchemy import DateTime, ForeignKey , Integer , String , Text
 from sqlalchemy.orm import Mapped, MappedColumn , relationship
 
 
-from db import Base
+from .db import Base
 
 class User(Base):
     __tablename__ = "users"

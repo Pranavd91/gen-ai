@@ -5,7 +5,6 @@ from pydantic import BaseModel, ConfigDict, Field, EmailStr
 class UserBase(BaseModel):
     username : str = Field(min_length=1)
     email : str = Field(min_length=1)
-    author : EmailStr = Field(min_length=1)
 
 class UserCreate(UserBase):
     pass
