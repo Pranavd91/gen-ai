@@ -4,4 +4,15 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "langchain-community>=0.4.2",
+    "langchain-groq>=1.2.1",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.7",
+    "langgraph>=1.2.25",
+    "llama-index>=0.14.26",
+    "llama-index-embeddings-ollama>=0.11.0",
+    "llama-index-llms-groq>=0.7.0",
+    "python-dotenv>=1.2.4",
+]
