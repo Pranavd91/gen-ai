@@ -4,9 +4,15 @@ from main import app
 client = TestClient(app)
 
 def test_createUser():
-    response = client.get("/api/users")
+    
+    payload = {
+            "username": "satvvyasm",
+            "email": "satyvvsam@gmail.com"
+            }
+
+    response = client.post("/api/users", json=payload)
 
     assert response.status_code == 201
-    # assert response.json() == { "username": "satyasm",
-    # "email": "satysam@gmail.com",
-    # "id": 2}
+    assert response.json()["username"] == payload["username"]
+    assert response.json()["email"] == payload["email"]
+    assert "id" in response.json()
