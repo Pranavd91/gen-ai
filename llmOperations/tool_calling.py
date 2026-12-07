@@ -17,7 +17,7 @@ messages = [
     },
     {
         "role": "user",
-        "content": "Tell me about the movie Interstellar.",
+        "content": "Tell me about the Jitendra Kumar.",
     }
 ]
 
@@ -45,13 +45,14 @@ while True:
 
         args = json.loads(tool_call.function.arguments)
         result = func(**args)
-
+        
         messages.append({
             "role": "tool",
             "tool_call_id": tool_call.id,
             "name": func_name,
             "content": json.dumps(result),
         })
+        #print(messages)
 
 
 structured_response = client.chat.completions.create(
