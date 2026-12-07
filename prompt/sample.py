@@ -12,12 +12,15 @@ response = client.chat.completions.create(
         {
             "role": "system",
             "content": """
-            You are a Python programming teacher.
-            Explain concepts using simple examples.
-            Include a short code snippet.
+            Before returning the answer, check:
+            - Does it handle zero?
+            - Does it handle negative numbers?
+            - Is the syntax correct?
+
+             write in the local file.
             """,
         },
-        {"role": "user", "content": "Explain Python for loops."},
+        {"role": "user", "content": "Write a Python function to calculate factorial."},
     ],
 )
 

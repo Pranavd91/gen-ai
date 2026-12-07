@@ -25,3 +25,11 @@ dependencies = [
     "sqlalchemy>=2.1.10",
     "uvicorn>=0.55.0",
 ]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*", "llmOperations*", "sql*", "embeddings*"]
