@@ -31,22 +31,25 @@ dummy_data = [
 ]    
 
 def main():
-    for i , text in enumerate(dummy_data):
-        response = requests.post(
-            "http://localhost:11434/api/embed",
-            json={
-                "model":"mxbai-embed-large",
-                "input": text
-            },
-        )
-        data = response.json()
-        embeddings = data["embeddings"][0]
-        print(len(embeddings))
-        client.upsert(
-            collection_name="demo",
-            wait=True,
-            points=[PointStruct(id=i,vector = embeddings , payload = {"text":text})]
-        )
+    response = requests.post(
+        "http://localhost:11434/api/embed",
+        json={
+            "model": "mxbai-embed-large",
+            "input": dummy_data
+        },
+    )
+    embeddings = response.json()["embeddings"]
+    
+    points = [
+        PointStruct(id=i, vector=emb, payload={"text": text})
+        for i, (text, emb) in enumerate(zip(dummy_data, embeddings))
+    ]
+
+    client.upsert(
+        collection_name=COLLECTION_NAME,
+        wait=True,
+        points=points
+    )
 
 
 if __name__== "__main__":
