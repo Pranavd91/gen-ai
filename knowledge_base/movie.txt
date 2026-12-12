@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Inception",
+    "description": "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.",
+    "author": "Christopher Nolan",
+    "year": 2010
+  },
+  {
+    "name": "3 Idiots",
+    "description": "Two friends embark on a quest for a lost buddy while revisiting their college days and the free-spirited friend who inspired them to think differently.",
+    "author": "Rajkumar Hirani",
+    "year": 2009
+  },
+  {
+    "name": "The Shawshank Redemption",
+    "description": "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
+    "author": "Frank Darabont",
+    "year": 1994
+  },
+  {
+    "name": "Parasite",
+    "description": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+    "author": "Bong Joon-ho",
+    "year": 2019
+  },
+  {
+    "name": "The Godfather",
+    "description": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son.",
+    "author": "Francis Ford Coppola",
+    "year": 1972
+  },
+  {
+    "name": "Dangal",
+    "description": "Former wrestler Mahavir Singh Phogat trains his daughters Geeta and Babita to become India's first world-class female wrestlers.",
+    "author": "Nitesh Tiwari",
+    "year": 2016
+  },
+  {
+    "name": "The Dark Knight",
+    "description": "Batman faces his greatest psychological and physical test when a criminal mastermind known as the Joker wreaks havoc on Gotham City.",
+    "author": "Christopher Nolan",
+    "year": 2008
+  },
+  {
+    "name": "Interstellar",
+    "description": "A team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival as Earth becomes uninhabitable.",
+    "author": "Christopher Nolan",
+    "year": 2014
+  },
+  {
+    "name": "Lagaan",
+    "description": "The people of a small village in Victorian India stake their future on a game of cricket against their ruthless British rulers.",
+    "author": "Ashutosh Gowariker",
+    "year": 2001
+  },
+  {
+    "name": "Pulp Fiction",
+    "description": "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+    "author": "Quentin Tarantino",
+    "year": 1994
+  },
+  {
+    "name": "Spirited Away",
+    "description": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits where humans are changed into beasts.",
+    "author": "Hayao Miyazaki",
+    "year": 2001
+  },
+  {
+    "name": "The Matrix",
+    "description": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+    "author": "Lana Wachowski, Lilly Wachowski",
+    "year": 1999
+  },
+  {
+    "name": "Tumbbad",
+    "description": "A mythological story about a goddess who created the entire universe and the consequences when humans build a temple for her first-born.",
+    "author": "Rahi Anil Barve",
+    "year": 2018
+  },
+  {
+    "name": "Forrest Gump",
+    "description": "The history of the United States from the 1950s to the 1970s unfolds from the perspective of an Alabama man with an extraordinary life.",
+    "author": "Robert Zemeckis",
+    "year": 1994
+  },
+  {
+    "name": "Andhadhun",
+    "description": "A series of mysterious events changes the life of a blind pianist who must now report a crime that he should technically know nothing of.",
+    "author": "Sriram Raghavan",
+    "year": 2018
+  },
+  {
+    "name": "Schindler's List",
+    "description": "In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce after witnessing their persecution.",
+    "author": "Steven Spielberg",
+    "year": 1993
+  },
+  {
+    "name": "Gangs of Wasseypur",
+    "description": "A clash between Sultan and Shahid Khan leads to the expulsion of Khan from Wasseypur, igniting a deadly blood feud spanning three generations.",
+    "author": "Anurag Kashyap",
+    "year": 2012
+  },
+  {
+    "name": "Goodfellas",
+    "description": "The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners.",
+    "author": "Martin Scorsese",
+    "year": 1990
+  },
+  {
+    "name": "Swades",
+    "description": "A successful Indian scientist returns to an Indian village to take his nanny to America with him and in the process rediscovers his roots.",
+    "author": "Ashutosh Gowariker",
+    "year": 2004
+  },
+  {
+    "name": "Whiplash",
+    "description": "A promising young drummer enrolls at a cut-throat music conservatory where his dreams of greatness are mentored by an abusive instructor.",
+    "author": "Damien Chazelle",
+    "year": 2014
+  }
+]
