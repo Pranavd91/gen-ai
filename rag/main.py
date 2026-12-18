@@ -27,14 +27,16 @@ class UploadRequest(BaseModel):
 
 @app.post("/generate-upload-urls")
 def generate_upload_urls(request: UploadRequest):
-
     upload_urls = []
 
     for filename in request.filenames:
         filename = PurePosixPath(filename.replace("\\", "/")).name
 
-        if not filename.lower().endswith(".docx"):
-            raise HTTPException(status_code=400, detail="Only DOCX files are allowed")
+        if not filename.lower().endswith((".docx", ".csv")):
+            raise HTTPException(
+                status_code=400,
+                detail="Only DOCX and CSV files are allowed",
+            )
 
         document_id = str(uuid.uuid4())
 
