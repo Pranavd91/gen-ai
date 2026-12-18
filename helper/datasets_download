@@ -1,0 +1,22 @@
+from pathlib import Path
+import pandas as pd
+
+url = (
+    "hf://datasets/revooda/indian-pharma-data/indian_pharmaceutical_products_clean.csv"
+)
+output_dir = Path("pharma_csv_chunks")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+chunk_size = 20000
+total_rows = 0
+file_count = 0
+
+for i, chunk in enumerate(pd.read_csv(url, chunksize=chunk_size), start=1):
+    output_file = output_dir / f"indian_pharma_part_{i:04d}.csv"
+    chunk.to_csv(output_file, index=False)
+    total_rows += len(chunk)
+    file_count = i
+
+print(
+    f"Done. Saved {total_rows} rows across {file_count} CSV files in '{output_dir}/'."
+)
