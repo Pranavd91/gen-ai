@@ -44,7 +44,7 @@ def generate_upload_urls(request: UploadRequest):
 
         document_id = str(uuid.uuid4())
 
-        s3_key = f"documents/ui/{document_id}/{filename}"
+        s3_key = f"{filename}"
 
         content_type = (
             "text/csv"
