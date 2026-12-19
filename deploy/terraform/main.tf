@@ -44,9 +44,9 @@ variable "image_tag" {
 }
 
 variable "allowed_ingress_cidrs" {
-  description = "IPv4 CIDRs allowed to access the upload UI over HTTP. Empty by default means the ALB is not publicly reachable."
+  description = "IPv4 CIDRs allowed to access the upload UI over HTTP. The default exposes it to all IPv4 addresses; restrict this for production."
   type        = list(string)
-  default     = []
+  default     = ["0.0.0.0/0"]
 
   validation {
     condition     = alltrue([for cidr in var.allowed_ingress_cidrs : can(cidrnetmask(cidr))])
@@ -78,6 +78,33 @@ data "aws_availability_zones" "available" {
 
 data "aws_s3_bucket" "uploads" {
   bucket = var.s3_bucket_name
+}
+
+data "aws_caller_identity" "current" {}
+
+data "aws_lambda_function" "ingestion" {
+  function_name = "ingestion"
+}
+
+resource "aws_lambda_permission" "s3_invoke_ingestion" {
+  statement_id   = "AllowIngestionFromIndianPharmaBucket"
+  action         = "lambda:InvokeFunction"
+  function_name  = data.aws_lambda_function.ingestion.function_name
+  principal      = "s3.amazonaws.com"
+  source_arn     = data.aws_s3_bucket.uploads.arn
+  source_account = data.aws_caller_identity.current.account_id
+}
+
+resource "aws_s3_bucket_notification" "uploads" {
+  bucket = data.aws_s3_bucket.uploads.id
+
+  lambda_function {
+    lambda_function_arn = data.aws_lambda_function.ingestion.arn
+    events              = ["s3:ObjectCreated:*"]
+    filter_suffix       = ".csv"
+  }
+
+  depends_on = [aws_lambda_permission.s3_invoke_ingestion]
 }
 
 locals {
