@@ -11,6 +11,12 @@ terraform {
 
 provider "aws" {
   region = var.aws_region
+
+  default_tags {
+    tags = {
+      Project = var.name
+    }
+  }
 }
 
 variable "aws_region" {
@@ -26,13 +32,13 @@ variable "name" {
 }
 
 variable "s3_bucket_name" {
-  description = "Existing bucket used by rag/main.py."
+  description = "Existing bucket used by rag/main.py (injected as S3_BUCKET_NAME)."
   type        = string
   default     = "indian-pharma"
 }
 
 variable "image_tag" {
-  description = "Tag of the application image pushed to the ECR repository."
+  description = "Tag of the application image pushed to the ECR repository. Pin a unique tag per release so ECS picks up new images."
   type        = string
   default     = "latest"
 }
@@ -70,6 +76,10 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
+data "aws_s3_bucket" "uploads" {
+  bucket = var.s3_bucket_name
+}
+
 locals {
   availability_zones = slice(data.aws_availability_zones.available.names, 0, 2)
   public_subnet_cidrs = [
@@ -87,6 +97,25 @@ resource "aws_ecr_repository" "app" {
   image_scanning_configuration {
     scan_on_push = true
   }
+}
+
+resource "aws_ecr_lifecycle_policy" "app" {
+  repository = aws_ecr_repository.app.name
+
+  policy = jsonencode({
+    rules = [{
+      rulePriority = 1
+      description  = "Keep the most recent 10 images"
+      selection = {
+        tagStatus   = "any"
+        countType   = "imageCountMoreThan"
+        countNumber = 10
+      }
+      action = {
+        type = "expire"
+      }
+    }]
+  })
 }
 
 resource "aws_vpc" "main" {
@@ -112,7 +141,7 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   availability_zone       = local.availability_zones[count.index]
   cidr_block              = local.public_subnet_cidrs[count.index]
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "${var.name}-public-${count.index + 1}"
@@ -203,11 +232,13 @@ resource "aws_security_group" "api" {
 }
 
 resource "aws_lb" "upload" {
-  name               = "${var.name}-alb"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = [aws_security_group.alb.id]
-  subnets            = aws_subnet.public[*].id
+  name                       = "${var.name}-alb"
+  internal                   = false
+  load_balancer_type         = "application"
+  security_groups            = [aws_security_group.alb.id]
+  subnets                    = aws_subnet.public[*].id
+  idle_timeout               = 300
+  drop_invalid_header_fields = true
 }
 
 resource "aws_lb_target_group" "ui" {
@@ -257,6 +288,8 @@ resource "aws_service_discovery_service" "api" {
       type = "A"
     }
   }
+
+  health_check_custom_config {}
 }
 
 data "aws_iam_policy_document" "ecs_assume_role" {
@@ -294,7 +327,7 @@ resource "aws_iam_role_policy" "api_s3_put" {
     Statement = [{
       Effect   = "Allow"
       Action   = ["s3:PutObject"]
-      Resource = "arn:aws:s3:::${var.s3_bucket_name}/*"
+      Resource = "${data.aws_s3_bucket.uploads.arn}/*"
     }]
   })
 }
@@ -331,14 +364,20 @@ resource "aws_ecs_task_definition" "api" {
       containerPort = 8000
       protocol      = "tcp"
     }]
-    environment = [{
-      name  = "AWS_DEFAULT_REGION"
-      value = var.aws_region
-    }]
+    environment = [
+      {
+        name  = "AWS_DEFAULT_REGION"
+        value = var.aws_region
+      },
+      {
+        name  = "S3_BUCKET_NAME"
+        value = data.aws_s3_bucket.uploads.id
+      }
+    ]
     healthCheck = {
       command = [
         "CMD-SHELL",
-        "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000/openapi.json\", timeout=5)' || exit 1"
+        "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000/health\", timeout=5)' || exit 1"
       ]
       interval    = 30
       timeout     = 5
@@ -419,9 +458,7 @@ resource "aws_ecs_service" "api" {
   }
 
   service_registries {
-    registry_arn   = aws_service_discovery_service.api.arn
-    container_name = "upload-api"
-    container_port = 8000
+    registry_arn = aws_service_discovery_service.api.arn
   }
 
   depends_on = [

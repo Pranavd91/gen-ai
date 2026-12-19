@@ -12,17 +12,24 @@ load_dotenv()
 
 app = FastAPI()
 
-s3 = boto3.client(
-    "s3",
-    aws_access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
-    aws_secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY"),
-    region_name=os.getenv(
-        "AWS_DEFAULT_REGION", "ap-southeast-2"
-    ),  # Match your bucket's region
-    config=Config(signature_version="s3v4"),
-)
+_s3_kwargs = {
+    "region_name": os.getenv("AWS_DEFAULT_REGION", "ap-southeast-2"),
+    "config": Config(signature_version="s3v4"),
+}
+_access_key = os.getenv("AWS_ACCESS_KEY_ID")
+_secret_key = os.getenv("AWS_SECRET_ACCESS_KEY")
+if _access_key and _secret_key:
+    _s3_kwargs["aws_access_key_id"] = _access_key
+    _s3_kwargs["aws_secret_access_key"] = _secret_key
 
-BUCKET_NAME = "indian-pharma"
+s3 = boto3.client("s3", **_s3_kwargs)
+
+BUCKET_NAME = os.getenv("S3_BUCKET_NAME", "indian-pharma")
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 class UploadRequest(BaseModel):
