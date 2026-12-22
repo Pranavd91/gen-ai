@@ -2,7 +2,6 @@ from deepeval.metrics import AnswerRelevancyMetric
 from deepeval.test_case import LLMTestCase
 
 from config.models import JUDGE_MODEL
-from deepeval import evaluate
 
 test_case = LLMTestCase(
     input="What is Snowflake?",
@@ -13,4 +12,8 @@ test_case = LLMTestCase(
 
 metric = AnswerRelevancyMetric(threshold=0.7, model=JUDGE_MODEL, include_reason=True)
 
-evaluate(test_cases=[test_case], metrics=[metric])
+metric.measure(test_case)
+
+print("Score:", metric.score)
+print("Reason:", metric.reason)
+print("Passed:", metric.is_successful())
